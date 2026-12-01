@@ -3,10 +3,10 @@
 
 # Rforge formula for the data-wise/tap Homebrew tap.
 class Rforge < Formula
-  desc "R package ecosystem orchestrator — 44 commands — Claude Code plugin"
+  desc "R package ecosystem orchestrator — 45 commands — Claude Code plugin"
   homepage "https://github.com/Data-Wise/rforge"
-  url "https://github.com/Data-Wise/rforge/archive/refs/tags/v2.23.1.tar.gz"
-  sha256 "927f6cb4688de2ec197d9f87782f411f9dd4952cbb8f2d3bd31a67559861cedf"
+  url "https://github.com/Data-Wise/rforge/archive/refs/tags/v2.24.0.tar.gz"
+  sha256 "8db66ce1a102b7b6590f4314cd66464808a7722fcaaca490eda5a5897d92f6e6"
   license "MIT"
   head "https://github.com/Data-Wise/rforge.git", branch: "main"
 
@@ -102,7 +102,7 @@ class Rforge < Formula
           fi
 
           echo ""
-          echo "44 commands available:"
+          echo "45 commands available:"
           echo "  /rforge:analyze, /rforge:status, /rforge:health, /rforge:r:check"
           echo "  /rforge:release, /rforge:next, /rforge:cascade, /rforge:r:test"
       else
@@ -143,7 +143,7 @@ class Rforge < Formula
 
   def caveats
     <<~EOS
-      44 commands for R package ecosystem management.
+      45 commands for R package ecosystem management.
 
       Claude Code setup (Homebrew's sandbox can't write to ~/.claude, so run these yourself):
         claude plugin marketplace update data-wise
