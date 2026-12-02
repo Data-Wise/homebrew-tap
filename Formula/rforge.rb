@@ -5,8 +5,8 @@
 class Rforge < Formula
   desc "R package ecosystem orchestrator — 45 commands — Claude Code plugin"
   homepage "https://github.com/Data-Wise/rforge"
-  url "https://github.com/Data-Wise/rforge/archive/refs/tags/v2.24.0.tar.gz"
-  sha256 "8db66ce1a102b7b6590f4314cd66464808a7722fcaaca490eda5a5897d92f6e6"
+  url "https://github.com/Data-Wise/rforge/archive/refs/tags/v2.25.0.tar.gz"
+  sha256 "ab54dea72c3e760a494e9648c83149940bc254c1c30b166fbb10ef95c9d6b7d2"
   license "MIT"
   head "https://github.com/Data-Wise/rforge.git", branch: "main"
 

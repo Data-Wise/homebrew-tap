@@ -185,8 +185,8 @@
       "homepage": "https://github.com/Data-Wise/rforge",
       "source": "github",
       "repo": "Data-Wise/rforge",
-      "version": "2.24.0",
-      "sha256": "8db66ce1a102b7b6590f4314cd66464808a7722fcaaca490eda5a5897d92f6e6",
+      "version": "2.25.0",
+      "sha256": "ab54dea72c3e760a494e9648c83149940bc254c1c30b166fbb10ef95c9d6b7d2",
       "head": "https://github.com/Data-Wise/rforge.git",
       "command_count": 45,
       "dependencies": {
