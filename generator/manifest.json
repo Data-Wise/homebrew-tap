@@ -181,14 +181,14 @@
     },
     "rforge": {
       "type": "claude-plugin",
-      "desc": "R package ecosystem orchestrator — 45 commands — Claude Code plugin",
+      "desc": "R package ecosystem orchestrator — 47 commands — Claude Code plugin",
       "homepage": "https://github.com/Data-Wise/rforge",
       "source": "github",
       "repo": "Data-Wise/rforge",
-      "version": "2.25.0",
-      "sha256": "ab54dea72c3e760a494e9648c83149940bc254c1c30b166fbb10ef95c9d6b7d2",
+      "version": "2.26.0",
+      "sha256": "a1129476298c2ca8960df74c60664a63f0903c567c4922eaf1436ad0ff533239",
       "head": "https://github.com/Data-Wise/rforge.git",
-      "command_count": 45,
+      "command_count": 47,
       "dependencies": {
         "runtime": [
           "jq"
