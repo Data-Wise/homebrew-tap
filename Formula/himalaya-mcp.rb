@@ -5,8 +5,8 @@
 class HimalayaMcp < Formula
   desc "Privacy-first email MCP server and Claude Code plugin wrapping himalaya CLI"
   homepage "https://github.com/Data-Wise/himalaya-mcp"
-  url "https://github.com/Data-Wise/himalaya-mcp/archive/refs/tags/v2.2.2.tar.gz"
-  sha256 "f85d60cfb6b9a08350806625683105e0214fd1abe74bdcefdc64393762787703"
+  url "https://github.com/Data-Wise/himalaya-mcp/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "eec12470ee536a519b95ea18edd3bea5583da63049ec73f18495d4667a79220e"
   license "MIT"
   revision 2
 
