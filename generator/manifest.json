@@ -63,8 +63,8 @@
       "homepage": "https://github.com/Data-Wise/himalaya-mcp",
       "source": "github",
       "repo": "Data-Wise/himalaya-mcp",
-      "version": "2.3.0",
-      "sha256": "eec12470ee536a519b95ea18edd3bea5583da63049ec73f18495d4667a79220e",
+      "version": "2.3.1",
+      "sha256": "d46df8d8748af74b33c46a31ab30d5ad5898d79f56698604297420ff519c0f11",
       "revision": 2,
       "bin_mkpath": true,
       "dependencies": {
