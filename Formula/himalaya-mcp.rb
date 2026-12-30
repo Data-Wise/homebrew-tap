@@ -8,7 +8,7 @@ class HimalayaMcp < Formula
   url "https://github.com/Data-Wise/himalaya-mcp/archive/refs/tags/v2.3.1.tar.gz"
   sha256 "d46df8d8748af74b33c46a31ab30d5ad5898d79f56698604297420ff519c0f11"
   license "MIT"
-  revision 3
+  revision 4
 
   depends_on "himalaya"
   depends_on "jq"

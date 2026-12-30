@@ -8,7 +8,7 @@ class Craft < Formula
   url "https://github.com/Data-Wise/craft/archive/refs/tags/v4.8.2.tar.gz"
   sha256 "6ed94536a09a8cc3d087866fd0d25fc66c34a84ac3067b6f6a1d7b934aab4261"
   license "MIT"
-  revision 4
+  revision 5
 
   depends_on "jq"
 
