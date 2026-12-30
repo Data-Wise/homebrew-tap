@@ -112,6 +112,10 @@ jobs:
         if: steps.drift_inputs.outputs.run_check == 'true'
         run: bash tests/test_post_install_sandbox_safe.sh
 
+      - name: plugin.json cleanup keeps required keys (claude-plugin formulas)
+        if: steps.drift_inputs.outputs.run_check == 'true'
+        run: bash tests/test_plugin_json_keys_kept.sh
+
       - name: Revision-drift check (formula content changed without version/revision bump)
         if: steps.drift_inputs.outputs.run_check == 'true' && steps.drift_inputs.outputs.revision_bump_runnable == 'true'
         env:

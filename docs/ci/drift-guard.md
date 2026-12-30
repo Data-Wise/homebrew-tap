@@ -11,7 +11,10 @@ Required check on every pull request. Job name: **Regen vs committed**.
 2. **No-symlink install contract** (`tests/test_no_symlink_install.sh`) — the 6 generated
    `claude-plugin` formulas must install real copies, never symlinks, and depend on `jq` as
    required (not optional).
-3. **Revision-drift check** (`generator/check-revision-bump.sh`) — fails if a formula's content
+3. **plugin.json cleanup** (`tests/test_plugin_json_keys_kept.sh`) — runs the cleanup code
+   shipped in each `schema_cleanup` formula and fails if it drops `name`, `version`,
+   `description`, `author`, `skills` or `hooks`, or keeps an unrecognized key such as `claude_md_budget`.
+4. **Revision-drift check** (`generator/check-revision-bump.sh`) — fails if a formula's content
    changed since the PR's base ref but neither `version` nor `revision` did. `brew upgrade`
    compares only `version`+`revision` against the installed receipt, not file content, so a
    content-only change is otherwise invisible to already-installed machines.
@@ -26,7 +29,7 @@ exclusion. The label is per-PR, not persisted anywhere; the PR's label history i
 ## Self-Skipping (Path-Aware Without a Path Filter)
 
 The `pull_request` trigger has **no path filter** — it runs on every PR. A job-level step
-(`Determine formula-drift check inputs`) diffs the PR against its base ref and skips all three
+(`Determine formula-drift check inputs`) diffs the PR against its base ref and skips all the
 real checks fast (a few seconds) when the PR touches neither `generator/**` nor `Formula/**`.
 
 This matters because **required status checks have no path-awareness of their own**: a
@@ -52,6 +55,9 @@ bash generator/check-drift.sh
 
 # No-symlink contract
 bash tests/test_no_symlink_install.sh
+
+# plugin.json cleanup keeps the required keys (needs ruby)
+bash tests/test_plugin_json_keys_kept.sh
 
 # Revision-drift (compare against a base ref, e.g. origin/main)
 bash generator/check-revision-bump.sh origin/main

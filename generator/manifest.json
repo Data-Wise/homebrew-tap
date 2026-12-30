@@ -11,7 +11,7 @@
       "source": "github",
       "repo": "Data-Wise/craft",
       "version": "4.8.2",
-      "revision": 3,
+      "revision": 5,
       "sha256": "6ed94536a09a8cc3d087866fd0d25fc66c34a84ac3067b6f6a1d7b934aab4261",
       "command_count": 48,
       "dependencies": {
@@ -65,7 +65,7 @@
       "repo": "Data-Wise/himalaya-mcp",
       "version": "2.3.1",
       "sha256": "d46df8d8748af74b33c46a31ab30d5ad5898d79f56698604297420ff519c0f11",
-      "revision": 2,
+      "revision": 4,
       "bin_mkpath": true,
       "dependencies": {
         "runtime": [

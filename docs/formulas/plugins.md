@@ -37,7 +37,9 @@ step (below) uses the same tar-pipe pattern.
 
 ### Schema Cleanup
 
-Strips unrecognized keys from `plugin.json` (e.g., `claude_md_budget`). Dual defense:
+Strips unrecognized keys from `plugin.json` (e.g., `claude_md_budget`) and keeps `name`, `version`,
+`description`, `author`, `skills` and `hooks`. The list exists in both places below, so change them together
+(`tests/test_plugin_json_keys_kept.sh` checks both):
 
 - **Ruby** in `post_install`: `JSON.parse` + `slice(*allowed_keys)`
 - **Python** in install script: one-liner fallback

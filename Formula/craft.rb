@@ -8,7 +8,7 @@ class Craft < Formula
   url "https://github.com/Data-Wise/craft/archive/refs/tags/v4.8.2.tar.gz"
   sha256 "6ed94536a09a8cc3d087866fd0d25fc66c34a84ac3067b6f6a1d7b934aab4261"
   license "MIT"
-  revision 3
+  revision 5
 
   depends_on "jq"
 
@@ -32,7 +32,7 @@ class Craft < Formula
       # Strip unrecognized keys from plugin.json (Claude Code rejects them)
       PLUGIN_JSON="$SOURCE_DIR/.claude-plugin/plugin.json"
       if grep -q 'claude_md_budget' "$PLUGIN_JSON" 2>/dev/null; then
-          python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));c={k:v for k,v in d.items() if k in('name','version','description','author')};f=open(p,'w');json.dump(c,f,indent=2);f.write(chr(10));f.close()" "$PLUGIN_JSON" 2>/dev/null || true
+          python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));c={k:v for k,v in d.items() if k in('name','version','description','author','skills','hooks')};f=open(p,'w');json.dump(c,f,indent=2);f.write(chr(10));f.close()" "$PLUGIN_JSON" 2>/dev/null || true
       fi
 
       echo "Installing Craft plugin to Claude Code..."
@@ -187,14 +187,15 @@ class Craft < Formula
 
   def post_install
     # Strip keys not recognized by Claude Code's strict plugin.json schema
+    # atomic_write: Homebrew's Pathname#write refuses to overwrite a file
     require "json"
     plugin_json = libexec/".claude-plugin/plugin.json"
     return unless plugin_json.exist?
 
-    allowed_keys = %w[name version description author]
+    allowed_keys = %w[name version description author skills hooks]
     data = JSON.parse(plugin_json.read)
     cleaned = data.slice(*allowed_keys)
-    plugin_json.write("#{JSON.pretty_generate(cleaned)}\n") if cleaned.size < data.size
+    plugin_json.atomic_write("#{JSON.pretty_generate(cleaned)}\n") if cleaned.size < data.size
   rescue
     nil
   end
