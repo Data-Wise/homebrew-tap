@@ -370,7 +370,7 @@ def generate_formula(formula_name, config, defaults):
         lines.append('    plugin_json = libexec/".claude-plugin/plugin.json"')
         lines.append("    return unless plugin_json.exist?")
         lines.append("")
-        lines.append('    allowed_keys = %w[name version description author]')
+        lines.append('    allowed_keys = %w[name version description author skills hooks]')
         lines.append("    data = JSON.parse(plugin_json.read)")
         lines.append("    cleaned = data.slice(*allowed_keys)")
         lines.append('    plugin_json.write("#{JSON.pretty_generate(cleaned)}\\n") if cleaned.size < data.size')
