@@ -4,9 +4,10 @@
 #
 # Why: craft lists its nested skills in plugin.json's `skills` field, and
 # himalaya-mcp declares its hooks (a pre-send check included) in `hooks`. Both
-# cleanup steps kept only name/version/description/author, so the Homebrew copy
-# silently lost both. Installs through the data-wise marketplace come from
-# GitHub and were not affected; loading the Homebrew copy directly was.
+# cleanup steps listed only name/version/description/author, so each would drop
+# skills and hooks whenever it rewrote the file. The Ruby step never did: it used
+# Pathname#write, which Homebrew makes refuse to overwrite, and its `rescue` hid
+# the error. The stub below repeats that refusal, so a no-op step fails here.
 #
 # Runs the code shipped in Formula/*.rb (not the generator's source) on a sample
 # plugin.json. Scope: formulas with features.schema_cleanup set.
@@ -52,7 +53,23 @@ for name in $NAMES; do
     checked=$((checked + 1))
 
     # 1. Ruby step, run by Homebrew after the install
-    { echo 'require "pathname"'; echo 'libexec = Pathname.new(ARGV[0])'
+    { cat <<'RUBY'
+require "pathname"
+# Same behavior as Homebrew's Pathname extensions, active during post_install
+module HomebrewWrite
+  def write(*)
+    raise "Will not overwrite #{self}" if exist?
+    super
+  end
+end
+Pathname.prepend(HomebrewWrite)
+class Pathname
+  def atomic_write(content)
+    File.write(to_s, content)
+  end
+end
+RUBY
+      echo 'libexec = Pathname.new(ARGV[0])'
       echo 'define_method(:post_install) do'
       awk '/^  def post_install$/{on=1; next} /^  end$/{on=0} on' "$f" | sed 's/return unless/next unless/'
       echo 'end'; echo 'post_install'; } > "$tmp/post_install.rb"

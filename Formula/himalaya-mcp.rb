@@ -184,6 +184,7 @@ class HimalayaMcp < Formula
 
   def post_install
     # Strip keys not recognized by Claude Code's strict plugin.json schema
+    # atomic_write: Homebrew's Pathname#write refuses to overwrite a file
     require "json"
     plugin_json = libexec/".claude-plugin/plugin.json"
     return unless plugin_json.exist?
@@ -191,7 +192,7 @@ class HimalayaMcp < Formula
     allowed_keys = %w[name version description author skills hooks]
     data = JSON.parse(plugin_json.read)
     cleaned = data.slice(*allowed_keys)
-    plugin_json.write("#{JSON.pretty_generate(cleaned)}\n") if cleaned.size < data.size
+    plugin_json.atomic_write("#{JSON.pretty_generate(cleaned)}\n") if cleaned.size < data.size
   rescue
     nil
   end
